@@ -156,7 +156,7 @@ if (postList) {
     if (!posts.length) {
       const message = document.createElement("p");
       message.className = "empty-note";
-      message.textContent = "No posts yet.";
+      message.textContent = "no posts yet.";
       postList.append(message);
     } else {
       postList.append(...posts.map(renderPost));
