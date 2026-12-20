@@ -5,6 +5,7 @@ const root = path.resolve(__dirname, "..");
 const defaultOutput = path.join(root, "rss.xml");
 const postsPath = process.argv[3] ? path.resolve(process.argv[3]) : path.join(root, "posts.js");
 const sourcePosts = require(postsPath);
+const markdown = require("../markdown");
 const getCommitDate = require("./get-commit-date");
 const fallbackDate = getCommitDate();
 const posts = Array.isArray(sourcePosts)
@@ -68,6 +69,7 @@ function validatePosts(posts) {
         || date.toISOString().slice(0, 10) !== post.date
         || (post.title !== undefined && typeof post.title !== "string")
         || (post.text !== undefined && typeof post.text !== "string")
+        || (post.pinned !== undefined && typeof post.pinned !== "boolean")
         || (post.images !== undefined && !Array.isArray(post.images))
         || (!post.text?.trim() && !post.images?.length)) {
       throw new TypeError(`Invalid post record at index ${index}.`);
@@ -91,8 +93,9 @@ function validatePosts(posts) {
 
   return posts.map((post) => ({
     ...post,
+    pinned: post.pinned ?? false,
     id: postAnchorId(post),
-  })).sort((a, b) => b.date.localeCompare(a.date));
+  })).sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.date.localeCompare(a.date));
 }
 
 function postHtml(post) {
@@ -100,8 +103,7 @@ function postHtml(post) {
     const src = new URL(image.src, siteUrl).href;
     return `<p><img src="${escapeXml(src)}" alt="${escapeXml(image.alt)}"></p>`;
   }).join("\n");
-  const paragraphs = (post.text || "").trim().split(/\n{2,}/).filter(Boolean)
-    .map((paragraph) => `<p>${escapeXml(paragraph).replaceAll("\n", "<br>")}</p>`).join("\n");
+  const paragraphs = markdown.toHtml((post.text || "").trim());
   return [images, paragraphs].filter(Boolean).join("\n");
 }
 

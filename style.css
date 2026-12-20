@@ -88,11 +88,15 @@ main {
 }
 
 .post > header {
-  margin-bottom: 0.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+.post-pin {
+  font-weight: 700;
 }
 
 .post time {
@@ -135,7 +139,45 @@ main {
 
 .post-text p {
   margin: 0.45rem 0 0;
-  white-space: pre-wrap;
+}
+
+.post-text h1,
+.post-text h2,
+.post-text h3,
+.post-text h4,
+.post-text h5,
+.post-text h6 {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.post-text ul,
+.post-text ol {
+  margin: 0.45rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.post-text blockquote {
+  margin: 0.45rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid currentColor;
+}
+
+.post-text pre {
+  margin: 0.45rem 0 0;
+  padding: 0.5rem;
+  overflow-x: auto;
+  background: #f3f3f3;
+  white-space: pre;
+}
+
+.post-text code {
+  font-family: monospace;
+}
+
+.post-text em {
+  font-style: italic;
 }
 
 .post-text-collapsed {

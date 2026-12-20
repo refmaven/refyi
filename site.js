@@ -56,6 +56,7 @@ if (postList) {
           || date.toISOString().slice(0, 10) !== post.date
           || (post.title !== undefined && typeof post.title !== "string")
           || (post.text !== undefined && typeof post.text !== "string")
+          || (post.pinned !== undefined && typeof post.pinned !== "boolean")
           || (post.images !== undefined && !Array.isArray(post.images))
           || (!post.text?.trim() && !post.images?.length)) {
         throw new TypeError(`Invalid post record at index ${index}.`);
@@ -77,16 +78,11 @@ if (postList) {
       }
     });
 
-    return posts.map((post) => ({ ...post, id: postAnchorId(post) }))
-      .sort((a, b) => b.date.localeCompare(a.date));
-  }
-
-  function appendParagraphs(container, text) {
-    for (const paragraph of text.split(/\n{2,}/)) {
-      const p = document.createElement("p");
-      p.textContent = paragraph;
-      container.append(p);
-    }
+    return posts.map((post) => ({
+      ...post,
+      pinned: post.pinned ?? false,
+      id: postAnchorId(post),
+    })).sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.date.localeCompare(a.date));
   }
 
   function renderPost(post) {
@@ -95,6 +91,12 @@ if (postList) {
     article.id = post.id;
 
     const header = document.createElement("header");
+    if (post.pinned) {
+      const pin = document.createElement("span");
+      pin.className = "post-pin";
+      pin.textContent = "Pinned";
+      header.append(pin);
+    }
     const title = document.createElement("h2");
     const permalink = document.createElement("a");
     permalink.href = `#${post.id}`;
@@ -126,7 +128,7 @@ if (postList) {
       const postText = post.text.trim();
       const text = document.createElement("div");
       text.className = "post-text";
-      appendParagraphs(text, postText);
+      globalThis.siteMarkdown.render(text, postText);
 
       if (postText.length > postPreviewLength) {
         text.classList.add("post-text-collapsed");
