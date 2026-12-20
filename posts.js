@@ -1,6 +1,7 @@
 const posts = [
   /*{
     "title": "Example post",
+    "pinned": false,
     "images": [
       {
         "src": "/images/example-post.svg",
