@@ -136,11 +136,11 @@ if (postList) {
         toggle.className = "post-expander";
         toggle.type = "button";
         toggle.setAttribute("aria-expanded", "false");
-        toggle.textContent = "See more";
+        toggle.textContent = "see more";
         toggle.addEventListener("click", () => {
           const expanded = toggle.getAttribute("aria-expanded") !== "true";
           toggle.setAttribute("aria-expanded", String(expanded));
-          toggle.textContent = expanded ? "See less" : "See more";
+          toggle.textContent = expanded ? "see less" : "See more";
           text.classList.toggle("post-text-collapsed", !expanded);
         });
         article.append(text, toggle);
@@ -167,7 +167,7 @@ if (postList) {
     console.error("Could not display posts:", error);
     const message = document.createElement("p");
     message.className = "empty-note";
-    message.textContent = "Posts could not be displayed.";
+    message.textContent = "posts could not be displayed.";
     postList.replaceChildren(message);
   }
 }
